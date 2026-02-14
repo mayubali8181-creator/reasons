@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>52 Reasons Why I Love You 💖</title>
+<style>
+  body {
+    background: linear-gradient(to bottom right, #ffb6c1, #ff69b4);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1, h2 {
+    margin-bottom: 20px;
+  }
+
+  .flashcards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    justify-items: center;
+    margin-top: 20px;
+  }
+
+  .card {
+    background-color: #ff1493;
+    width: 150px;
+    height: 150px;
+    perspective: 1000px;
+    border-radius: 15px;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .card:hover .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  .card-front {
+    background-color: #ff69b4;
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+
+  .card-back {
+    background-color: #ff1493;
+    transform: rotateY(180deg);
+    font-size: 1em;
+  }
+
+  #surpriseBtn {
+    margin-top: 30px;
+    padding: 15px 25px;
+    font-size: 1.2em;
+    background-color: #ff1493;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #fff;
+    transition: 0.3s;
+  }
+  #surpriseBtn:hover {
+    background-color: #ff69b4;
+  }
+
+  #extraReasons {
+    display: none;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<h1>52 Reasons Why I Love You 💕</h1>
+<div class="flashcards" id="reasonsList">
+  <!-- Flashcards will be generated here -->
+</div>
+
+<button id="surpriseBtn" onclick="showExtra()">Click for a Surprise! 🎁</button>
+
+<div id="extraReasons">
+  <h2>Jaanu, I stg ILYSM! 52 isn't enough, here's more 💖</h2>
+  <div class="flashcards" id="extraList">
+    <!-- Extra flashcards will appear here -->
+  </div>
+</div>
+
+<script>
+const reasons = [
+  "Your smile brightens my darkest days",
+  "The way you laugh makes my heart melt",
+  "You always know how to cheer me up",
+  "Your kindness inspires me",
+  "You make even boring days exciting",
+  "The way you look at me makes me feel special",
+  "Your hugs are my safe place",
+  "You support my dreams no matter what",
+  "Your voice is music to my ears",
+  "You’re beautiful inside and out",
+  "Your patience is admirable",
+  "You have the most caring heart",
+  "Every little thing you do matters",
+  "Your creativity amazes me",
+  "You make me laugh like no one else",
+  "Your honesty is refreshing",
+  "You make me feel loved every day",
+  "Your energy lifts me up",
+  "You’re my favorite person to talk to",
+  "Your hugs make everything better",
+  "You inspire me to be better",
+  "Your thoughtfulness is unmatched",
+  "You always listen to me",
+  "Your eyes are mesmerizing",
+  "You make life feel magical",
+  "Your positivity is contagious",
+  "You’re my favorite adventure partner",
+  "You make even ordinary moments special",
+  "Your voice makes my heart skip",
+  "You are my safe haven",
+  "Your laughter is my favorite sound",
+  "You always know the right thing to say",
+  "Your hugs are my favorite place",
+  "You are endlessly supportive",
+  "Your love is my greatest gift",
+  "You are my sunshine on cloudy days",
+  "Your smile is my happiness",
+  "You’re incredibly thoughtful",
+  "Your eyes light up my world",
+  "You make me feel special always",
+  "Your courage inspires me",
+  "Your love is endless",
+  "You make me believe in magic",
+  "Your touch is comforting",
+  "You’re my favorite hello and hardest goodbye",
+  "Your laughter is infectious",
+  "You are my dream come true",
+  "You’re my everything",
+  "Your hugs heal my soul",
+  "You make my heart race",
+  "You are my best friend and soulmate",
+  "Your love completes me",
+  "You are my forever",
+  "Your smile is my daily happiness"
+];
+
+const extraReasons = [
+  "You inspire me with your passion",
+  "Your voice soothes me",
+  "You always make me feel safe",
+  "Your humor is the best",
+  "You understand me like no one else",
+  "Your dedication amazes me",
+  "You’re my motivation every day",
+  "Your eyes sparkle like stars",
+  "You make my heart flutter",
+  "You are my favorite thought",
+  "Your heart is pure gold",
+  "You make me smile uncontrollably",
+  "Your love gives me strength",
+  "You are endlessly charming",
+  "You make every day brighter",
+  "Your hugs are magic",
+  "You are my safe harbor",
+  "Your energy is inspiring",
+  "You are my favorite person in the world",
+  "Your smile melts my heart",
+  "You are my sweetest addiction",
+  "Your voice makes me weak in knees",
+  "You bring out the best in me",
+  "Your laughter is my therapy",
+  "You are my favorite hello",
+  "Your love is my greatest treasure",
+  "You make every moment memorable",
+  "Your creativity is mesmerizing",
+  "You are my perfect companion",
+  "Your heart is the kindest",
+  "You make life magical",
+  "Your love is unconditional",
+  "You are my dream girl",
+  "Your smile is infectious",
+  "You make me feel alive",
+  "Your hugs are priceless",
+  "You make ordinary moments extraordinary",
+  "Your love completes me",
+  "You are my favorite melody",
+  "Your presence calms me",
+  "You make my heart sing",
+  "You are my forever happiness",
+  "Your beauty leaves me speechless",
+  "You make me feel invincible",
+  "Your love is magical",
+  "You are my favorite daydream",
+  "Your laughter lights up my world",
+  "You make me better every day",
+  "Your kindness overwhelms me",
+  "You are my everything",
+  "Your love is endless",
+  "You are my heartbeat",
+  "Your smile is my sunshine",
+  "You make every second worth it",
+  "Your love is my home",
+  "You are my soulmate",
+  "Your hugs are my favorite place",
+  "You are my forever love",
+  "You complete my world",
+  "Your presence is my happiness",
+  "You are my reason to smile",
+  "Your love is eternal"
+];
+
+function createFlashcards(containerId, items) {
+  const container = document.getElementById(containerId);
+  items.forEach((reason, index) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">${index + 1}</div>
+        <div class="card-back">${reason}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+createFlashcards('reasonsList', reasons);
+
+function showExtra() {
+  document.getElementById('extraReasons').style.display = 'block';
+  document.getElementById('surpriseBtn').style.display = 'none';
+  createFlashcards('extraList', extraReasons);
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
